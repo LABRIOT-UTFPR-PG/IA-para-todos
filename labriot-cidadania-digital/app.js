@@ -314,6 +314,7 @@ function getGameRounds() {
       kind: 'DEEPFAKE',
       icon: df.type === 'video' ? '🎥' : df.type === 'photo' ? '🖼️' : '🎙️',
       image: df.image || null,
+      audio: df.audio || null,
       title: df.title.replace(/^Caso \d+: /, ''),
       prompt: 'Qual detalhe é uma pista de possível manipulação?',
       context: df.description,
@@ -421,7 +422,8 @@ function renderGame() {
         </div>
         <h3>${escapeHtml(round.title)}</h3>
         <p class="game-context">${escapeHtml(round.context)}</p>
-        ${round.image ? `<img src="${escapeHtml(round.image)}" alt="${escapeHtml(round.title)}" class="game-case-img" />` : ''}
+        ${round.image ? `<img src="${escapeHtml(encodeURI(round.image))}" alt="${escapeHtml(round.title)}" class="game-case-img" />` : ''}
+        ${round.audio ? `<div class="game-audio-wrap"><audio controls preload="metadata" class="game-audio" src="${escapeHtml(encodeURI(round.audio))}">Seu navegador não suporta áudio HTML5.</audio></div>` : ''}
         <h4>${escapeHtml(round.prompt)}</h4>
         <div class="game-options">
           ${round.options.map((option, index) => {
@@ -1219,7 +1221,7 @@ function renderDeepfakeSvg(df) {
     return `
       <div class="svg-stage ${xray}">
         <div class="photo-inspector">
-          <img src="${escapeHtml(df.image)}" alt="${escapeHtml(df.title)}" class="df-photo" />
+          <img src="${escapeHtml(encodeURI(df.image))}" alt="${escapeHtml(df.title)}" class="df-photo" />
           ${hotspots.map(hs => {
             const clicked = isFound(hs.id);
             const stateCls = clicked ? (hs.isFake ? 'hit-fake' : 'hit-neutral') : '';
@@ -1245,30 +1247,42 @@ function renderDeepfakeSvg(df) {
   // Caso 3: Áudio clonado WhatsApp
   return `
     <div class="svg-stage ${xray}">
-      <svg viewBox="0 0 360 230" class="df-svg" role="img" aria-label="Simulação de áudio suspeito no aplicativo de mensagens">
-        <rect x="0" y="0" width="360" height="230" rx="10" fill="#182229" />
+      ${df.audio ? `
+        <div class="df-audio-wrap">
+          <div class="df-audio-label">🔊 Ouçam o áudio suspeito em dupla:</div>
+          <audio controls preload="metadata" class="df-audio-player" src="${escapeHtml(encodeURI(df.audio))}">
+            Seu navegador não suporta áudio HTML5.
+          </audio>
+        </div>
+      ` : ''}
+      <svg viewBox="0 0 360 225" class="df-svg" role="img" aria-label="Transcrição interativa do áudio suspeito no aplicativo de mensagens">
+        <rect x="0" y="0" width="360" height="225" rx="10" fill="#182229" />
         <rect x="0" y="0" width="360" height="34" rx="6" fill="#202c33" />
         <text x="16" y="21" fill="#e9edef" font-size="11" font-weight="700">📱 +55 (42) 99999-0000 • Número desconhecido</text>
-        <!-- Balão de áudio -->
-        <rect x="18" y="48" width="324" height="74" rx="10" fill="#005c4b" />
-        <text x="30" y="65" fill="#a7f3d0" font-size="9.5" font-weight="700" class="svg-hotspot" onclick="checkDfClue('df3_c3')">↪ Encaminhada • Áudio 0:12</text>
+        <!-- Cabeçalho do balão de áudio -->
+        <rect x="18" y="46" width="324" height="66" rx="10" fill="#005c4b" />
+        <text x="30" y="63" fill="#a7f3d0" font-size="9.5" font-weight="700" class="svg-hotspot" onclick="checkDfClue('df3_c3')">↪ Encaminhada • Áudio ~0:13</text>
         <!-- Forma de onda com pausas robóticas (c1) -->
         <g class="svg-hotspot" onclick="checkDfClue('df3_c1')">
-          <rect x="28" y="73" width="302" height="34" rx="6" fill="rgba(0,0,0,0.22)" stroke="${isFound('c1') ? '#22c55e' : (d.dfXrayMode ? '#ffcc00' : 'transparent')}" stroke-width="2" />
-          <path d="M40 90 L40 82 M48 90 L48 78 M56 90 L56 84 M64 90 L64 76 M72 90 L72 85 M115 90 L115 78 M123 90 L123 82 M131 90 L131 76 M185 90 L185 80 M193 90 L193 77" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" />
-          <text x="82" y="102" fill="#fde68a" font-size="8.5" font-weight="700">[corte seco sem respiração]</text>
-          <text x="215" y="94" fill="#fff" font-size="9" font-weight="700">⏸️ Pausas robóticas</text>
+          <rect x="28" y="70" width="302" height="34" rx="6" fill="rgba(0,0,0,0.22)" stroke="${isFound('c1') ? '#22c55e' : (d.dfXrayMode ? '#ffcc00' : 'transparent')}" stroke-width="2" />
+          <path d="M40 87 L40 79 M48 87 L48 75 M56 87 L56 81 M64 87 L64 73 M72 87 L72 82 M115 87 L115 75 M123 87 L123 79 M131 87 L131 73 M185 87 L185 77 M193 87 L193 74" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" />
+          <text x="80" y="98" fill="#fde68a" font-size="8.5" font-weight="700">[cortes secos sem respiração]</text>
+          <text x="215" y="90" fill="#fff" font-size="9" font-weight="700">⏸️ Pausas robóticas</text>
         </g>
-        <!-- Transcrição da fala (c2 e c4) -->
-        <rect x="18" y="134" width="324" height="82" rx="10" fill="#202c33" />
-        <text x="30" y="153" fill="#fff" font-size="10" font-weight="700" class="svg-hotspot" onclick="checkDfClue('df3_c2')">🗣️ "Oi mãe, aqui é o Pedrin-hô... troquei de chip"</text>
-        <text x="30" y="170" fill="#93c5fd" font-size="9" class="svg-hotspot" onclick="checkDfClue('df3_c2')">   ↳ Pronúncia estranha do apelido da família</text>
+        <!-- Transcrição da fala da Júlia (c2 e c4) -->
+        <rect x="18" y="122" width="324" height="92" rx="10" fill="#202c33" />
+        <g class="svg-hotspot" onclick="checkDfClue('df3_c2')">
+          <rect x="24" y="128" width="312" height="40" rx="6" fill="transparent" stroke="${isFound('c2') ? '#22c55e' : (d.dfXrayMode ? '#ffcc00' : 'transparent')}" stroke-width="1.5" />
+          <text x="30" y="143" fill="#fff" font-size="9.5" font-weight="700">🗣️ "Oi mãe, aqui é a Julia... troquei de número agora pouco."</text>
+          <text x="30" y="159" fill="#93c5fd" font-size="8.8">   ↳ "Olha... tô presa aqui no centro de Ponta Grossa" (tom artificial)</text>
+        </g>
         <g class="svg-hotspot" onclick="checkDfClue('df3_c4')">
-          <rect x="26" y="180" width="308" height="28" rx="6" fill="rgba(217,56,30,0.25)" stroke="${isFound('c4') ? '#22c55e' : (d.dfXrayMode ? '#ffcc00' : '#d9381e')}" stroke-width="1.5" />
-          <text x="36" y="198" fill="#fecaca" font-size="9.5" font-weight="800">⚠️ "Faz um Pix AGORA! Não posso atender vídeo!"</text>
+          <rect x="24" y="174" width="312" height="34" rx="6" fill="rgba(217,56,30,0.25)" stroke="${isFound('c4') ? '#22c55e' : (d.dfXrayMode ? '#ffcc00' : '#d9381e')}" stroke-width="1.5" />
+          <text x="32" y="189" fill="#fecaca" font-size="9" font-weight="800">⚠️ "Preciso de um Pix de R$ 200 urgente! Não dá pra</text>
+          <text x="32" y="201" fill="#fecaca" font-size="9" font-weight="800">     atender chamada de vídeo porque a câmera travou..."</text>
         </g>
       </svg>
-      <div class="svg-hint">💡 Cliquem nos trechos da onda sonora e da mensagem para investigar!</div>
+      <div class="svg-hint">💡 Deem play no áudio acima e cliquem nos trechos suspeitos ou nos cartões ao lado!</div>
     </div>
   `;
 }

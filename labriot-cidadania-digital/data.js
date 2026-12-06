@@ -359,7 +359,7 @@ const LESSONS_DATA = {
     {
       id: "df2",
       type: "photo",
-      image: "Gemini_Generated_Image_y08siy08siy08siy.jpg",
+      image: "Questão dois DeepFake.jpg",
       title: "Caso 2: Foto do 'Cachorro Raro com 3 Orelhas'",
       description: "Uma imagem circula nas redes afirmando que nasceu um Golden Retriever raríssimo com três orelhas em um parque.",
       imageSummary: "🖼️ Imagem analisada: Golden Retriever sentado na grama de um parque ensolarado.",
@@ -397,37 +397,38 @@ const LESSONS_DATA = {
     {
       id: "df3",
       type: "audio",
-      title: "Caso 3: Áudio Urgente Pedindo Transferência no WhatsApp",
-      description: "Um áudio de 12 segundos com a voz muito parecida com a de um familiar pede Pix urgente de um número novo.",
-      imageSummary: "🎙️ Áudio analisado: Mensagem encaminhada de número desconhecido pedindo dinheiro rápido sem atender chamada de vídeo.",
+      audio: "Questão tres DeepFake.mp3",
+      title: "Caso 3: Áudio Urgente Pedindo Pix no WhatsApp",
+      description: "Um áudio de ~13 segundos com voz feminina parecida com a de uma familiar (Júlia) pede Pix de R$ 200 urgente de um número novo.",
+      imageSummary: "🎙️ Áudio analisado: Mensagem de número desconhecido pedindo R$ 200 urgente sem atender chamada de vídeo.",
       clues: [
         {
           id: "c1",
-          label: "Pausas e Respiração: Não há som natural de respiração entre as frases — os cortes são robóticos.",
+          label: "Pausas e Respiração: Há cortes secos sem som natural de respiração entre frases ('Júlia...', 'Olha...', 'travou...').",
           shortTag: "Sem respiração natural",
           isFakeClue: true,
-          explanation: "Excelente! Áudios clonados por IA costumam ter pausas artificiais e entonação plana."
+          explanation: "Excelente! Áudios gerados ou clonados por IA costumam ter pausas artificiais e ausência de respiração humana."
         },
         {
           id: "c2",
-          label: "Pronúncia Estranha: A voz erra o jeito que a família sempre fala um apelido ou nome da cidade.",
-          shortTag: "Entonação estranha",
+          label: "Entonação Artificial: O ritmo da voz soa mecânico em trechos como 'Ponta Grossa' e 'duzentos reais urgente'.",
+          shortTag: "Entonação artificial",
           isFakeClue: true,
-          explanation: "Isso mesmo! A IA imita o timbre, mas tropeça em sotaques, gírias e apelidos íntimos."
+          explanation: "Isso mesmo! A IA imita o timbre jovem, mas deixa a cadência e a emoção meio robóticas."
         },
         {
           id: "c3",
-          label: "Duração Curta: O áudio tem 12 segundos.",
-          shortTag: "Duração de 12s",
+          label: "Duração Curta: O áudio tem cerca de 13 segundos.",
+          shortTag: "Duração de ~13s",
           isFakeClue: false,
-          explanation: "Pista neutra! Muitas mensagens reais de WhatsApp também duram cerca de 12 segundos."
+          explanation: "Pista neutra! Muitas mensagens reais de WhatsApp também duram cerca de 13 segundos."
         },
         {
           id: "c4",
-          label: "Pressa e Bloqueio de Ligação: Recusa chamada de vídeo e exige envio imediato antes de confirmar.",
-          shortTag: "Urgência + sem vídeo",
+          label: "Pressa e Desculpa para Vídeo: Pede Pix urgente e diz que 'a câmera travou' para não atender chamada de vídeo.",
+          shortTag: "Urgência + câmera travada",
           isFakeClue: true,
-          explanation: "Acertou! Pressa emocional combinada com recusa de verificação ao vivo é o padrão clássico de golpe com voz clonada."
+          explanation: "Acertou! Pressa emocional combinada com desculpa para evitar verificação ao vivo é o padrão clássico de golpe com voz clonada."
         }
       ]
     }
