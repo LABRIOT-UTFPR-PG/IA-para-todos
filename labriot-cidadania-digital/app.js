@@ -1354,6 +1354,7 @@ function renderAula3() {
           <h3 style="margin:0.6rem 0; color:#ffcc00;">${df.title}</h3>
           <p style="font-size:0.88rem; line-height:1.45; margin-bottom:0.85rem; color:#e6dfd3;">${df.description}</p>
           ${renderDeepfakeSvg(df)}
+          ${df.videoSrc ? `<video controls playsinline preload="metadata" style="width:100%; max-height:420px; margin-top:0.85rem; border-radius:10px; background:#000;" src="${df.videoSrc}"></video>` : ''}
         </div>
 
         <div>

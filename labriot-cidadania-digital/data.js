@@ -398,6 +398,7 @@ const LESSONS_DATA = {
       id: "df3",
       type: "audio",
       audio: "Questão tres DeepFake.mp3",
+      videoSrc: "assets/deepfake-caso3.mp4",
       title: "Caso 3: Áudio Urgente Pedindo Pix no WhatsApp",
       description: "Um áudio de ~13 segundos com voz feminina parecida com a de uma familiar (Júlia) pede Pix de R$ 200 urgente de um número novo.",
       imageSummary: "🎙️ Áudio analisado: Mensagem de número desconhecido pedindo R$ 200 urgente sem atender chamada de vídeo.",
