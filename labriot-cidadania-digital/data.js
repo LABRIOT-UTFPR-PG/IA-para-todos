@@ -322,6 +322,7 @@ const LESSONS_DATA = {
     {
       id: "df1",
       type: "video",
+      videoSrc: "assets/deepfake-caso1.mp4",
       title: "Caso 1: Vídeo do Jogador Famoso Anunciando Prêmio Grátis",
       description: "Um vídeo circula nos grupos dizendo que um craque da seleção está doando videogames para quem clicar num link.",
       imageSummary: "🎥 Cena analisada: Rosto iluminado de frente em um estúdio escuro, falando rápido com entusiasmo.",
@@ -398,7 +399,6 @@ const LESSONS_DATA = {
       id: "df3",
       type: "audio",
       audio: "Questão tres DeepFake.mp3",
-      videoSrc: "assets/deepfake-caso3.mp4",
       title: "Caso 3: Áudio Urgente Pedindo Pix no WhatsApp",
       description: "Um áudio de ~13 segundos com voz feminina parecida com a de uma familiar (Júlia) pede Pix de R$ 200 urgente de um número novo.",
       imageSummary: "🎙️ Áudio analisado: Mensagem de número desconhecido pedindo R$ 200 urgente sem atender chamada de vídeo.",
